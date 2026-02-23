@@ -70,6 +70,12 @@ const routes = [
         component: () => import('@/views/StokHarian.vue')
       }
     ]
+  },
+  {
+    path: '/resi/:id',
+    name: 'CetakResi',
+    component: () => import('@/views/CetakResi.vue'),
+    meta: { requiresAuth: true }
   }
 ]
 

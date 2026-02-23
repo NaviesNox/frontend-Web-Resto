@@ -103,6 +103,9 @@
 
             <div class="flex gap-2">
               <button @click="openDetailModal(p)" class="btn btn-secondary text-sm flex-1">Detail</button>
+              <button @click="cetakResi(p.id)" class="text-white bg-red-600 hover:bg-red-700 text-sm font-medium px-3 rounded-lg transition-colors flex items-center gap-1">
+                <Printer class="w-3.5 h-3.5" /> Resi
+              </button>
               <button @click="handleDelete(p.id)" class="text-red-600 border border-red-200 hover:bg-red-50 text-sm font-medium px-3 rounded-lg transition-colors">Hapus</button>
             </div>
           </div>
@@ -148,6 +151,9 @@
                 <td class="px-4 py-4 whitespace-nowrap text-sm text-gray-600">{{ formatDate(p.created_at) }}</td>
                 <td class="px-4 py-4 whitespace-nowrap text-sm space-x-2">
                   <button @click="openDetailModal(p)" class="text-blue-600 hover:text-blue-900 font-medium">Detail</button>
+                  <button @click="cetakResi(p.id)" class="inline-flex items-center gap-1 text-red-600 hover:text-red-900 font-medium">
+                    <Printer class="w-3.5 h-3.5" /> Cetak Resi
+                  </button>
                   <button @click="handleDelete(p.id)" class="text-red-600 hover:text-red-900 font-medium">Hapus</button>
                 </td>
               </tr>
@@ -388,7 +394,12 @@
             </div>
           </div>
 
-          <button @click="closeDetailModal" class="btn btn-secondary w-full">Tutup</button>
+          <div class="flex gap-3">
+            <button @click="cetakResi(detail?.id)" class="btn btn-primary flex-1 flex items-center justify-center gap-2">
+              <Printer class="w-4 h-4" /> Cetak Resi
+            </button>
+            <button @click="closeDetailModal" class="btn btn-secondary flex-1">Tutup</button>
+          </div>
         </div>
       </div>
     </div>
@@ -397,11 +408,13 @@
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import { CreditCard, Banknote, QrCode, Search, X, User, ShoppingCart } from 'lucide-vue-next'
+import { useRouter } from 'vue-router'
+import { CreditCard, Banknote, QrCode, Search, X, User, ShoppingCart, Printer } from 'lucide-vue-next'
 import api from '@/services/api'
 import { useToast } from 'vue-toastification'
 
 const toast = useToast()
+const router = useRouter()
 const loading = ref(false)
 const loadingTransaksi = ref(false)
 const submitting = ref(false)
@@ -533,6 +546,12 @@ async function handleSubmit() {
   } finally {
     submitting.value = false
   }
+}
+
+function cetakResi(id) {
+  if (!id) return
+  const url = router.resolve({ name: 'CetakResi', params: { id } }).href
+  window.open(url, '_blank')
 }
 
 async function handleDelete(id) {
